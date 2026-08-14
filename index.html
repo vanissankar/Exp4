@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simple To-Do App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .todo-container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        li button {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="todo-container">
+
+        <h2>To-Do App</h2>
+
+        <input
+            type="text"
+            id="task"
+            placeholder="Enter task"
+        >
+
+        <button onclick="addTask()">
+            Add
+        </button>
+
+        <ul id="list"></ul>
+
+    </div>
+
+
+    <script>
+
+        function addTask() {
+
+            // Get task value
+            let task = document.getElementById("task").value;
+
+            // Do nothing if input is empty
+            if (task === "") {
+                return;
+            }
+
+            // Create a new list item
+            let li = document.createElement("li");
+
+            // Add task text
+            li.innerHTML =
+                task +
+                ' <button onclick="remove(this)">Delete</button>';
+
+            // Add item to the list
+            document.getElementById("list").appendChild(li);
+
+            // Clear input field
+            document.getElementById("task").value = "";
+        }
+
+
+        function remove(button) {
+
+            // Remove the parent list item
+            button.parentElement.remove();
+
+        }
+
+    </script>
+
+</body>
+</html>
