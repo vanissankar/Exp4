@@ -1,101 +1,791 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Simple To-Do App</title>
+    <title>My To-Do List</title>
 
     <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
+            min-height: 100vh;
+
             font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
             padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .todo-container {
+
+            width: 100%;
+            max-width: 650px;
+
+            padding: 35px;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 25px 60px
+                rgba(0, 0, 0, 0.25);
+
+            animation: appear 0.7s ease;
+        }
+
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+
+            font-size: 32px;
+
+            color: #222;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           TASK COUNTER
+        ========================= */
+
+        .counter {
+
+            min-width: 55px;
+            height: 55px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+
+            color: white;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px
+                rgba(102, 126, 234, 0.4);
+        }
+
+
+        /* =========================
+           INPUT AREA
+        ========================= */
+
+        .input-area {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 25px;
+        }
+
+        #task {
+
+            flex: 1;
+
+            padding: 15px 18px;
+
+            border: 2px solid #eee;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+        #task:focus {
+
+            border-color: #667eea;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(102, 126, 234, 0.12);
+        }
+
+
+        /* =========================
+           ADD BUTTON
+        ========================= */
+
+        .add-btn {
+
+            border: none;
+
+            padding: 0 22px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 7px 18px
+                rgba(102, 126, 234, 0.35);
+        }
+
+        .add-btn:active {
+
+            transform: scale(0.95);
+        }
+
+
+        /* =========================
+           TASK LIST
+        ========================= */
+
+        #list {
+
+            list-style: none;
+
+            padding: 0;
+
             margin: 0;
         }
 
-        .todo-container {
-            max-width: 600px;
-            margin: auto;
+
+        /* =========================
+           TASK ITEM
+        ========================= */
+
+        #list li {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 15px;
+
+            margin-bottom: 12px;
+
+            background: #f8f8fb;
+
+            border: 1px solid #eee;
+
+            border-radius: 12px;
+
+            transition: 0.3s;
+
+            animation: taskAppear 0.35s ease;
         }
 
-        input {
-            padding: 10px;
-            width: 250px;
+
+        @keyframes taskAppear {
+
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
-        button {
-            padding: 10px 15px;
-            margin-left: 10px;
+
+        #list li:hover {
+
+            transform: translateX(5px);
+
+            background: #f3f1ff;
+
+            border-color: #d9d3ff;
+        }
+
+
+        /* =========================
+           CHECKBOX
+        ========================= */
+
+        .check {
+
+            width: 22px;
+            height: 22px;
+
+            border: 2px solid #667eea;
+
+            border-radius: 50%;
+
             cursor: pointer;
+
+            flex-shrink: 0;
+
+            position: relative;
         }
 
-        li {
-            margin: 10px 0;
+
+        .completed .check {
+
+            background: #667eea;
         }
 
-        li button {
-            margin-left: 20px;
+
+        .completed .check::after {
+
+            content: "✓";
+
+            position: absolute;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            left: 3px;
+            top: 0px;
         }
+
+
+        /* =========================
+           TASK TEXT
+        ========================= */
+
+        .task-text {
+
+            flex: 1;
+
+            font-size: 15px;
+
+            color: #333;
+
+            word-break: break-word;
+
+            transition: 0.3s;
+        }
+
+
+        .completed .task-text {
+
+            text-decoration: line-through;
+
+            color: #999;
+        }
+
+
+        /* =========================
+           DELETE BUTTON
+        ========================= */
+
+        .delete-btn {
+
+            border: none;
+
+            background: #ffe8e8;
+
+            color: #e53935;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+        }
+
+
+        .delete-btn:hover {
+
+            background: #e53935;
+
+            color: white;
+
+            transform: scale(1.05);
+        }
+
+
+        /* =========================
+           EMPTY MESSAGE
+        ========================= */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 35px 10px;
+
+            color: #999;
+
+            font-size: 15px;
+        }
+
+        .empty-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 10px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            margin-top: 20px;
+
+            padding-top: 15px;
+
+            border-top: 1px solid #eee;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #999;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .todo-container {
+                padding: 25px 18px;
+                border-radius: 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            .add-btn {
+                padding: 13px;
+            }
+
+            #list li {
+                padding: 12px;
+            }
+
+            .delete-btn {
+                padding: 7px 9px;
+            }
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
+
     <div class="todo-container">
 
-        <h2>To-Do App</h2>
 
-        <input
-            type="text"
-            id="task"
-            placeholder="Enter task"
-        >
+        <!-- HEADER -->
 
-        <button onclick="addTask()">
-            Add
-        </button>
+        <div class="header">
 
-        <ul id="list"></ul>
+            <div>
+
+                <h1>My Tasks</h1>
+
+                <p>
+                    Organize your day, one task at a time.
+                </p>
+
+            </div>
+
+            <div
+                class="counter"
+                id="counter"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <!-- INPUT -->
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="task"
+                placeholder="What needs to be done?"
+                onkeydown="handleEnter(event)"
+            >
+
+            <button
+                class="add-btn"
+                onclick="addTask()"
+            >
+                + Add Task
+            </button>
+
+        </div>
+
+
+        <!-- TASK LIST -->
+
+        <ul id="list">
+
+            <div class="empty" id="empty">
+
+                <div class="empty-icon">
+                    📝
+                </div>
+
+                <div>
+                    No tasks yet
+                </div>
+
+                <small>
+                    Add your first task above!
+                </small>
+
+            </div>
+
+        </ul>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <span id="taskStatus">
+                0 tasks
+            </span>
+
+            <span>
+                Stay productive 🚀
+            </span>
+
+        </div>
+
 
     </div>
 
 
     <script>
 
+
+        /* =========================
+           ADD TASK
+        ========================= */
+
         function addTask() {
 
-            // Get task value
-            let task = document.getElementById("task").value;
+            let input =
+                document.getElementById("task");
 
-            // Do nothing if input is empty
+            let task =
+                input.value.trim();
+
+
+            // Don't add empty tasks
+
             if (task === "") {
+
+                input.focus();
+
                 return;
             }
 
-            // Create a new list item
-            let li = document.createElement("li");
 
-            // Add task text
-            li.innerHTML =
-                task +
-                ' <button onclick="remove(this)">Delete</button>';
+            // Remove empty message
 
-            // Add item to the list
-            document.getElementById("list").appendChild(li);
+            let empty =
+                document.getElementById("empty");
 
-            // Clear input field
-            document.getElementById("task").value = "";
+            if (empty) {
+                empty.remove();
+            }
+
+
+            // Create list item
+
+            let li =
+                document.createElement("li");
+
+
+            /*
+                Using textContent instead of
+                innerHTML prevents HTML injection.
+            */
+
+
+            let check =
+                document.createElement("div");
+
+            check.className = "check";
+
+
+            let taskText =
+                document.createElement("span");
+
+            taskText.className = "task-text";
+
+            taskText.textContent = task;
+
+
+            let deleteButton =
+                document.createElement("button");
+
+            deleteButton.className =
+                "delete-btn";
+
+            deleteButton.textContent =
+                "Delete";
+
+
+            // Complete task
+
+            check.onclick = function () {
+
+                li.classList.toggle(
+                    "completed"
+                );
+
+            };
+
+
+            // Delete task
+
+            deleteButton.onclick = function () {
+
+                li.remove();
+
+                updateCounter();
+
+                showEmptyMessage();
+
+            };
+
+
+            // Add elements
+
+            li.appendChild(check);
+
+            li.appendChild(taskText);
+
+            li.appendChild(deleteButton);
+
+
+            document
+                .getElementById("list")
+                .appendChild(li);
+
+
+            // Clear input
+
+            input.value = "";
+
+            input.focus();
+
+
+            updateCounter();
         }
 
 
-        function remove(button) {
+        /* =========================
+           ENTER KEY
+        ========================= */
 
-            // Remove the parent list item
-            button.parentElement.remove();
+        function handleEnter(event) {
 
+            if (event.key === "Enter") {
+
+                addTask();
+
+            }
+        }
+
+
+        /* =========================
+           UPDATE COUNTER
+        ========================= */
+
+        function updateCounter() {
+
+            let tasks =
+                document.querySelectorAll(
+                    "#list li"
+                );
+
+
+            let counter =
+                document.getElementById(
+                    "counter"
+                );
+
+
+            let status =
+                document.getElementById(
+                    "taskStatus"
+                );
+
+
+            counter.textContent =
+                tasks.length;
+
+
+            status.textContent =
+                tasks.length +
+                (
+                    tasks.length === 1
+                    ? " task"
+                    : " tasks"
+                );
+        }
+
+
+        /* =========================
+           EMPTY MESSAGE
+        ========================= */
+
+        function showEmptyMessage() {
+
+            let list =
+                document.getElementById("list");
+
+
+            let tasks =
+                list.querySelectorAll("li");
+
+
+            if (tasks.length === 0) {
+
+                list.innerHTML = `
+
+                    <div class="empty" id="empty">
+
+                        <div class="empty-icon">
+                            📝
+                        </div>
+
+                        <div>
+                            No tasks yet
+                        </div>
+
+                        <small>
+                            Add your first task above!
+                        </small>
+
+                    </div>
+
+                `;
+            }
         }
 
     </script>
 
 </body>
+
 </html>
